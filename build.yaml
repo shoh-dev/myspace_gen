@@ -1,0 +1,14 @@
+targets:
+  $default:
+    builders:
+      vm_state:
+        enabled: true
+
+builders:
+  vm_state:
+    import: "package:myspace_gen/builder.dart"
+    builder_factories: ["vmState"]
+    build_extensions: {".dart": [".vm_state.dart"]}
+    auto_apply: dependents
+    build_to: source
+    runs_before: []
